@@ -22,11 +22,10 @@ trap 'rm -f "$db" "$media"' EXIT
 # --archive streams to stdout rather than writing a dump directory inside the container, which
 # matters because the API container's filesystem is read-only and mongo's is not ours to litter.
 #
-# The password is passed on stdin, inside the container: as an argument it would show in the host's
-# process list. printf is a shell builtin, so it starts no process of its own. The password must not
-# contain a single quote.
+# Serialize the password inside the container and pass it on stdin so it stays off the host command line.
 docker exec abofonsa-mongodb sh -c '
-  printf "password: \047%s\047\n" "$MONGO_INITDB_ROOT_PASSWORD" |
+  config="$(mongosh --nodb --norc --quiet --eval "print(JSON.stringify({password: process.env.MONGO_INITDB_ROOT_PASSWORD}))")" || exit 1
+  printf "%s\n" "$config" |
     mongodump --config /dev/stdin --username "$MONGO_INITDB_ROOT_USERNAME" \
       --authenticationDatabase admin --db abofonsa --archive --quiet' \
   | gzip > "$db"
