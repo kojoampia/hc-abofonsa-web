@@ -225,24 +225,20 @@
          it downloads and updates a multi-hundred-megabyte NVD mirror, which is right for CI and
          wrong for `./mvnw verify` on a laptop. Run it with `./mvnw verify -Psecurity`.
 
-         The NVD API has required a key since late 2023 - without one the update is rate-limited to
-         the point of timing out. CI passes it as NVD_API_KEY; locally the property is simply empty
-         and the plugin falls back to the (slow) unauthenticated path. -->
+         It reads the yearly files NVD publishes, not its API: a full download through the API
+         needs a key and hundreds of requests, and a single timeout failed the whole check. -->
     <profile>
       <id>security</id>
-      <properties>
-        <nvd.api.key/>
-      </properties>
       <build>
         <plugins>
           <plugin>
             <groupId>org.owasp</groupId>
             <artifactId>dependency-check-maven</artifactId>
-            <version>12.1.0</version>
+            <version>13.1.0</version>
             <configuration>
               <!-- Spec's threshold: anything High or worse fails the build. -->
               <failBuildOnCVSS>7</failBuildOnCVSS>
-              <nvdApiKey>${nvd.api.key}</nvdApiKey>
+              <nvdDatafeedUrl>https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-{0}.json.gz</nvdDatafeedUrl>
               <!-- Each entry names one CVE against one artifact and states why it does not
                    apply; see the file for the evidence. -->
               <suppressionFiles>

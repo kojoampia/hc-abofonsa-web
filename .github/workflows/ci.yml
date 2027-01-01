@@ -66,7 +66,7 @@ jobs:
 
       - name: OWASP dependency-check
         working-directory: api
-        run: ./mvnw -B verify -Psecurity -DskipTests -Dnvd.api.key="${{ secrets.NVD_API_KEY }}"
+        run: ./mvnw -B verify -Psecurity -DskipTests
 
       - name: Upload the report
         if: always()
