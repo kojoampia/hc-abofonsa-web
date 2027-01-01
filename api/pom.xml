@@ -33,6 +33,10 @@
          Remove the override once the Boot parent reaches 11.0.25 or later; leaving a manual
          pin behind is how a dependency silently goes backwards. -->
     <tomcat.version>11.0.25</tomcat.version>
+    <!-- Boot 4.1.x pins 5.8.1, which has CVE-2026-129932 (9.1), CVE-2026-18710 and CVE-2026-88032
+         (8.2) and CVE-2026-88033 (6.1). 5.13.0 is the first release with all four fixed, and the
+         one Boot 4.2.1 pins. Remove this override when the parent reaches 4.2.1. -->
+    <mongodb.version>5.13.0</mongodb.version>
   </properties>
 
   <dependencies>

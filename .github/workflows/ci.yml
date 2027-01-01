@@ -134,6 +134,8 @@ jobs:
         run: npm ci
 
       - name: Build and start the full stack
+        env:
+          BUILD_NETWORK: default
         run: docker compose up -d --build --wait
 
       # `--wait` already blocks on the healthchecks; this prints *why* a service never became

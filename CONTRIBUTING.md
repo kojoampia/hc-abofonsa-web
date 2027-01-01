@@ -27,7 +27,8 @@ fails in production.
 
 If a build fails with `Temporary failure in name resolution` while fetching Maven or npm packages,
 that is BuildKit DNS, not this project — both build stanzas already set `network: host` as the
-workaround (the same one `hc-crowdfund-app`'s `deploy.sh` documents).
+workaround (the same one `hc-crowdfund-app`'s `deploy.sh` documents). If Docker instead refuses with
+`additional privileges requested`, build with `BUILD_NETWORK=default`, as CI does.
 
 ## Test commands
 

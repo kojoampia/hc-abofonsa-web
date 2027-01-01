@@ -45,8 +45,9 @@ services:
       context: .
       dockerfile: api/Dockerfile
       # Works around a BuildKit DNS failure reaching Maven Central / npm in some sandboxed Docker
-      # setups - the same workaround hc-crowdfund-app's deploy.sh documents.
-      network: host
+      # setups - the same workaround hc-crowdfund-app's deploy.sh documents. CI overrides it: newer
+      # Docker releases refuse host networking for a build that has not been granted it.
+      network: ${BUILD_NETWORK:-host}
     container_name: abofonsa_api
     restart: unless-stopped
     depends_on:
@@ -77,7 +78,7 @@ services:
   web:
     build:
       context: ./web
-      network: host
+      network: ${BUILD_NETWORK:-host}
     container_name: abofonsa_web
     restart: unless-stopped
     depends_on:
