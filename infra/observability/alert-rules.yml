@@ -116,7 +116,7 @@ groups:
           summary: "Heap above 90% for ten minutes"
           description: >-
             Image processing (MediaService re-encodes uploads in memory) is the usual cause of a
-            spike; a sustained plateau is more likely a leak. The container is capped at 75% of its
+            spike; a sustained plateau is more likely a leak. The heap is capped at 50% of the container's
             memory limit via MaxRAMPercentage.
 
   - name: abofonsa-mongo

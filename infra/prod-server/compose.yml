@@ -88,7 +88,7 @@ services:
       # External, shared with the rest of this server's apps (~/webroot/00-admin/monitoring) —
       # lets the API reach the OTel collector and lets Prometheus scrape /actuator/prometheus.
       - monitoring
-    mem_limit: 256m
+    mem_limit: 512m
     environment:
       SPRING_PROFILES_ACTIVE: prod
       MONGODB_URI: mongodb://${MONGO_APP_USERNAME}:${MONGO_APP_PASSWORD}@mongo:27017/abofonsa?replicaSet=rs0&authSource=admin
@@ -116,7 +116,7 @@ services:
       # the path below goes back to /app/otel-javaagent.jar. Confirm the rebuild first:
       #   docker exec abofonsa-api unzip -p /app/otel-javaagent.jar META-INF/MANIFEST.MF \
       #     | grep Implementation-Version
-      JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=75 -XX:+UseZGC -javaagent:/opt/otel-javaagent.jar"
+      JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=50 -XX:+UseZGC -javaagent:/opt/otel-javaagent.jar"
       OTEL_SERVICE_NAME: hc-abofonsa-api
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
       OTEL_EXPORTER_OTLP_PROTOCOL: grpc
