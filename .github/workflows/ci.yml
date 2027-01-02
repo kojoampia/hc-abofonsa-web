@@ -66,7 +66,7 @@ jobs:
 
       - name: OWASP dependency-check
         working-directory: api
-        run: ./mvnw -B verify -Psecurity -DskipTests -Dnvd.api.key="${{ secrets.NVD_API_KEY }}"
+        run: ./mvnw -B verify -Psecurity -DskipTests
 
       - name: Upload the report
         if: always()
@@ -134,6 +134,8 @@ jobs:
         run: npm ci
 
       - name: Build and start the full stack
+        env:
+          BUILD_NETWORK: default
         run: docker compose up -d --build --wait
 
       # `--wait` already blocks on the healthchecks; this prints *why* a service never became

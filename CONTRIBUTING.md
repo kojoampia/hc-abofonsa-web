@@ -27,7 +27,8 @@ fails in production.
 
 If a build fails with `Temporary failure in name resolution` while fetching Maven or npm packages,
 that is BuildKit DNS, not this project — both build stanzas already set `network: host` as the
-workaround (the same one `hc-crowdfund-app`'s `deploy.sh` documents).
+workaround (the same one `hc-crowdfund-app`'s `deploy.sh` documents). If Docker instead refuses with
+`additional privileges requested`, build with `BUILD_NETWORK=default`, as CI does.
 
 ## Test commands
 
@@ -41,7 +42,7 @@ workaround (the same one `hc-crowdfund-app`'s `deploy.sh` documents).
 | i18n key-parity check | `node web/scripts/check-i18n.mjs` | Added in plan.md Phase 13 (task 82) |
 | E2E (Playwright) | `cd web && npm run e2e` | Added in plan.md Phase 16. Needs the full stack up (`docker compose up -d --build --wait`). `npm run e2e:update-snapshots` regenerates visual baselines — review the image diff before committing one. |
 | Performance budget | `cd web && npm run build -- --stats-json && npm run check-bundle-size` | Added in plan.md Phase 18 (task 107). Fails over 220 kB gzipped initial JS, or if any CMS code reaches the initial bundle (spec §13.1). |
-| Dependency vulnerabilities | `cd api && ./mvnw verify -Psecurity` | Added in plan.md Phase 18 (task 106). Fails on CVSS >= 7. Behind a profile because it downloads the NVD database; set `-Dnvd.api.key=...` or expect it to be slow. |
+| Dependency vulnerabilities | `cd api && ./mvnw verify -Psecurity` | Added in plan.md Phase 18 (task 106). Fails on CVSS >= 7. Behind a profile because it downloads the NVD database (about 260 MB on disk). |
 
 ## Toolchain deviations from the technical spec (found during implementation)
 
@@ -159,8 +160,7 @@ auto-creates a missing environment on first use, with no protection on it. So an
 2026-09-12 the only thing standing between a push to `main` and an unattended production deploy was
 that `deploy-staging` failed first.
 
-**Repository secret**: `NVD_API_KEY` — free from <https://nvd.nist.gov/developers/request-an-api-key>.
-Without it the dependency-check job still runs but is rate-limited to the point of timing out.
+**Repository secret**: none for CI. `NVD_API_KEY` is no longer used and can be deleted.
 
 **`release.yml` does not stop cleanly after `build-images`, and this paragraph used to say it did.**
 `build-images` succeeds and the GHCR images for merged commits are there. Then `deploy-staging` runs
